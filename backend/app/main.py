@@ -1,14 +1,15 @@
 from fastapi import FastAPI
 from app.core.config import settings
+from app.api.documents import router as documents_router
 
-# Initialize the application
 app = FastAPI(
     title=settings.PROJECT_NAME,
-    version=settings.VERSION,
-    description="AI-powered document knowledge assistant"
+    version=settings.VERSION
 )
 
-# Http get point, define an asynchronous endpoint
+app.include_router(documents_router)
+
+
 @app.get("/")
 async def root():
     return {
@@ -19,7 +20,4 @@ async def root():
 
 @app.get("/health")
 async def health_check():
-    return {
-        "status": "healthy",
-        "application": settings.PROJECT_NAME
-    }
+    return {"status": "healthy"}
