@@ -13,7 +13,7 @@ app.include_router(documents_router)
 @app.get("/")
 async def root():
     return {
-        "message": "Welcome to DataMind AI",
+        "message": "Welcome to DataMind",
         "version": settings.VERSION
     }
 
