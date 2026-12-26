@@ -69,29 +69,31 @@ class TextChunker:
 
         return chunks
 
+    
     def create_chunks(self, sections):
 
         results = []
+        global_index = 0
 
         for section in sections:
 
-            text_parts = self.split_text(
-                section.content
-            )
+            text_parts = self.split_text(section.content)
 
-            for index, content in enumerate(text_parts):
+            for content in text_parts:
 
                 results.append(
                     DocumentChunk(
                         document_name=section.document_name,
                         source_type=section.source_type,
                         content=content,
-                        chunk_index=index,
+                        chunk_index=global_index,
                         metadata={
                             **section.metadata,
-                            "chunk_index": index
+                            "chunk_index": global_index
                         }
                     )
                 )
+
+                global_index += 1
 
         return results
